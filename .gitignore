@@ -1,0 +1,9 @@
+.DS_Store
+.venv/
+.web-engine/
+node_modules/
+public/
+slides/dist/
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/copilot-index-*.json

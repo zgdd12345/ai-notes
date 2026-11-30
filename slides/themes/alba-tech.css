@@ -1,0 +1,156 @@
+/* @theme alba-tech */
+
+@import 'default';
+
+section {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(160deg, #f8fafc 0%, #ffffff 55%, #f1f5f9 100%);
+  color: #0f172a;
+  padding: 48px 60px;
+  font-size: 23px;
+  line-height: 1.55;
+}
+
+section.lead {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #1d4ed8 140%);
+  color: #f8fafc;
+}
+
+section.lead h1 {
+  color: #ffffff;
+  font-size: 46px;
+  border-bottom: none;
+  margin-bottom: 12px;
+}
+
+section.lead h2 {
+  color: #93c5fd;
+  font-size: 32px;
+  border-bottom: none;
+}
+
+section.lead h3 {
+  color: #cbd5e1;
+  font-weight: 400;
+  font-size: 24px;
+}
+
+section.lead p,
+section.lead li {
+  color: #e2e8f0;
+}
+
+section.lead a {
+  color: #93c5fd;
+}
+
+h1, h2 {
+  color: #1e3a8a;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 34px;
+  border-bottom: 2px solid #dbeafe;
+  padding-bottom: 8px;
+  margin-bottom: 22px;
+}
+
+h3 {
+  color: #2563eb;
+  font-size: 24px;
+  margin-top: 12px;
+  margin-bottom: 10px;
+}
+
+strong {
+  color: #1d4ed8;
+}
+
+section.lead strong {
+  color: #fde68a;
+}
+
+blockquote {
+  background: #eff6ff;
+  border-left: 5px solid #2563eb;
+  padding: 14px 20px;
+  border-radius: 0 8px 8px 0;
+  color: #1e293b;
+  margin: 16px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 20px;
+  margin: 14px 0;
+}
+
+th {
+  background: #1e3a8a;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 10px 14px;
+  text-align: left;
+}
+
+td {
+  padding: 9px 14px;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+code {
+  background: #e2e8f0;
+  color: #0f172a;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+
+pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 16px 20px;
+  font-size: 18px;
+}
+
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 16px 20px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+header, footer {
+  color: #64748b;
+  font-size: 14px;
+}
+
+section::after {
+  color: #64748b;
+  font-size: 14px;
+}
