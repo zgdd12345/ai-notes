@@ -8,9 +8,9 @@
 
 - **向前引用（不重复造轮子）**：基础范数、矩阵的秩、PCA、香农熵与交叉熵公理直接双链引用 `../machine-learning/` 中的对应笔记，本卷直接从**计算图与自动微分（JVP/VJP）**起步。
 - **向后切分（与 `../llm/` 解耦）**：
-  - 本卷 `04` 章聚焦**经典序列模型（RNN/LSTM/SSM 初识）与标准 Encoder-Decoder Transformer + 绝对/正弦位置编码**；将现代 Decoder-only 改造（RoPE 外推、RMSNorm、SwiGLU、GQA/MLA、FlashAttention、MoE）留给 `../llm/01-现代基座架构与核心组件/`。
-  - 本卷 `07` 章讲透 **MDP $\rightarrow$ DQN $\rightarrow$ Actor-Critic $\rightarrow$ PPO** 通用底座；将 RLHF、DPO 与 GRPO 推理强化留给 `../llm/04-偏好对齐与推理大模型/`。
-  - 本卷 `09` 章覆盖 **CUDA 基础、混合精度（AMP）、单机多卡 DDP 与 ONNX/`torch.compile`**；将 ZeRO/FSDP 与万卡 5D 并行留给 `../llm/02-预训练工程：缩放定律、数据与集群并行/`。
+  - 本卷 `04` 章聚焦**经典序列模型（RNN/LSTM/SSM 初识）与标准 Encoder-Decoder Transformer + 绝对/正弦位置编码**；将语言模型分词/表征及现代 Decoder-only 改造（RoPE 外推、RMSNorm、SwiGLU、GQA/MLA、FlashAttention、MoE）留给 `../llm/01-语言建模基础、分词与表征范式/` 与 `../llm/02-现代基座架构演进与长上下文机制/`。
+  - 本卷 `06`、`07` 章讲透**通用扩散原语（DDPM/LDM/Flow Matching）**与 **MDP $\rightarrow$ DQN $\rightarrow$ PPO $\rightarrow$ MBRL 基础**；将大规模视频生成（DiT）与世界模型（Cosmos/Genie/V-JEPA 2）留给 `../llm/09-视频生成与世界模型/`，将序列与生成式决策模型（Decision Transformer/Diffusion Policy/VLA/TabPFN/LDM）留给 `../llm/10-决策基础模型与具身智能/`，将 RLHF、DPO 与 GRPO 推理强化留给 `../llm/06-偏好对齐与慢思考推理强化/`。
+  - 本卷 `09` 章覆盖 **CUDA 基础、混合精度（AMP）、单机多卡 DDP 与 ONNX/`torch.compile`**；将 ZeRO/FSDP 与万卡 5D 并行留给 `../llm/04-超大规模分布式训练与集群并行/`。
 
 ---
 

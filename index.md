@@ -1,7 +1,7 @@
 ---
 title: Alba AI Notes — 从数理与深度学习到大模型与 Agent Harness
 date: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-01
 series: overview
 status: evergreen
 draft: false
@@ -25,7 +25,7 @@ tags:
 | :---: | :--- | :--- | :--- | :--- |
 | **01** | `machine-learning/` | **《数理与统计机器学习》** | 线性代数与信息论公理 → 分类评估与 SHAP 解释性 → 树模型集成（RF/GBDT/XGBoost） → 降维与聚类（PCA/K-Means） | [[machine-learning/index\|进入机器学习笔记]] |
 | **02** | `deep-learning/` | **《深度学习原理与现代架构》** | 可微计算与 MLP → 深层优化与双下降 → 几何归纳偏置（CNN / RNN & Transformer / GNN） → 自监督 / 生成 / 强化学习 → 视觉基座与 GPU 系统 | [[deep-learning/index\|进入深度学习笔记]] |
-| **03** | `llm/` | **《大模型与多模态技术》** | 分词与现代基座解剖 → Scaling Laws 与 5D 并行预训练 → SFT & PEFT 微调 → 偏好对齐与推理强化（DPO/GRPO） → 算力硬件与推理引擎 → 多模态与评测 | [[llm/index\|进入大模型技术笔记]] |
+| **03** | `llm/` | **《大模型与多模态技术》** | 语言建模与分词表征 → 现代基座改造（RoPE/MLA/MoE） → 预训练动力学与万卡 5D 并行 → SFT/PEFT 与推理强化（DPO/GRPO） → 算力集群与推理引擎 → 多模态、世界模型、决策基座与评测安全 | [[llm/index\|进入大模型技术笔记]] |
 | **04** | `agent-harness/` | **《AI Agent 与 Harness Engineering》** | 认知与工作流模式 → 上下文工程、RAG 与记忆 → 工具工程（ACI）与 MCP/A2A 协议 → Harness 运行时与自验证 → 多智能体编排 → 旗舰 Agent 与轨迹评测 | [[agent-harness/index\|进入 Agent 与 Harness 笔记]] |
 
 ---
@@ -48,10 +48,10 @@ flowchart LR
     end
 
     subgraph LLM["03 · llm/"]
-        L1["Tokenizer · RoPE/GQA/MoE · 5D并行预训练"]
-        L2["SFT · LoRA/PEFT · DPO · GRPO推理强化"]
-        L3["A/H/B卡与国产算力 · KV Cache · vLLM · 量化"]
-        L4["多模态(CLIP/VLM/Omni) · 科学评测与安全"]
+        L1["分词/Embedding · RoPE/MLA/MoE · 5D并行预训练"]
+        L2["SFT · LoRA/Model Merging · DPO · GRPO推理强化"]
+        L3["A/H/B卡与国产算力 · KV Cache · vLLM/PD分离 · 量化"]
+        L4["多模态(VLM/Omni) · 世界模型 · 决策基座(DT/VLA/TabPFN)"]
     end
 
     subgraph AG["04 · agent-harness/"]

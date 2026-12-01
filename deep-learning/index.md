@@ -1,7 +1,7 @@
 ---
 title: 《深度学习原理与现代架构》导读与目录
 date: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-01
 series: deep-learning
 status: growing
 draft: false
@@ -52,7 +52,7 @@ tags:
 - [ ] *待补齐*：Seq2Seq 编码-解码信息瓶颈与早期交叉注意力（Bahdanau / Luong Attention）
 - [x] [[对Transformer的核心理解]] — QKV 检索视角、矩阵维度流转与 $\sqrt{d_k}$ 方差缩放推导
 - [x] [[多头注意力机制（Multi-Head Attention）]] — 多表征子空间并行投影与置换等变性
-- [x] [[Transformer位置编码]] — 打破置换不变性：绝对位置编码与正弦相对波长性质 *(RoPE 旋转编码见 [[llm/index|《大模型技术》第 01 章]])*
+- [x] [[Transformer位置编码]] — 打破置换不变性：绝对位置编码与正弦相对波长性质 *(RoPE 旋转编码见 [[llm/index|《大模型技术》第 02 章]])*
 - [x] [[详解Transformer架构]] — 标准 Encoder-Decoder 掩码自注意力、前馈层与残差归一化全解
 - [ ] *待补齐*：图神经网络（GNN）导论——消息传递机制（MPNN）、GCN、GAT 及“Transformer 即全连接图注意力”统一视角
 
@@ -67,13 +67,14 @@ tags:
 - [ ] *待补齐*：生成对抗网络（GAN 极小极大博弈、模式崩溃与 WGAN Wasserstein 距离）
 - [x] [[pix2pix条件生成对抗网络论文精读]] — 成对图像翻译、PatchGAN 局部判别器与 L1 重建复合损失
 - [x] [[CycleGAN无配对图像翻译论文精读]] — 循环一致性损失（Cycle Consistency）与无监督跨域风格转换
-- [ ] *待补齐*：去噪扩散模型（DDPM 马尔可夫推导、分数匹配视角、DDIM 加速、Latent Diffusion 与 Flow Matching）
+- [ ] *待补齐*：去噪扩散模型（DDPM 马尔可夫推导、分数匹配视角、DDIM 加速、Latent Diffusion / DiT 基础与 Flow Matching；视频基座与世界模型见 [[llm/index|《大模型技术》第 09 章]]）
 
 ## 07. 深度强化学习基础
 - [x] [[强化学习导论（EasyRL笔记）]] — 智能体-环境交互、马尔可夫决策过程（MDP）、折扣回报与贝尔曼方程
 - [ ] *待补齐*：基于价值的深度强化学习（蒙特卡洛 vs 时序差分 TD、Q-Learning、DQN 经验回放与目标网络）
 - [ ] *待补齐*：策略梯度定理、REINFORCE 基线减方差、Actor-Critic 与广义优势估计（GAE）
-- [ ] *待补齐*：近端策略优化（PPO）——重要性采样修正、信赖域直觉与 PPO-Clip 目标函数（直连 [[llm/index|《大模型技术》第 04 章 RLHF/GRPO]]）
+- [ ] *待补齐*：近端策略优化（PPO）——重要性采样修正、信赖域直觉与 PPO-Clip 目标函数（直连 [[llm/index|《大模型技术》第 06 章 RLHF/GRPO]]）
+- [ ] *待补齐*：基于模型的强化学习初探（Model-Based RL：环境状态转移建模、RSSM 潜空间想象与 Dreamer 直觉；世界模型与决策基础模型见 [[llm/index|《大模型技术》第 09–10 章]]）
 
 ## 08. 计算机视觉密集预测与视觉基座
 - [x] [[ImageNet数据集介绍]] & [[ImageNet数据集处理实践]] — 大规模视觉基准结构与预处理工程管线
@@ -96,5 +97,5 @@ tags:
 - [x] [[CUDA编程与GPU算力基础]] — Thread/Block/Grid 层次、SRAM vs HBM 访存层次与算术强度（Roofline 模型直觉）
 - [x] [[Apple Silicon MPS（Metal）加速核心原理]] — 统一内存架构（UMA）零拷贝特性与 PyTorch MPS 算子调度
 - [ ] *待补齐*：单卡显存账本剖析、自动混合精度训练（FP16 / BF16 / GradScaler）、梯度累积与激活检查点（Activation Checkpointing）
-- [x] [[PyTorch分布式训练基础]] — 集合通信原语（AllReduce）与 DDP 梯度桶异步同步机制 *(ZeRO / FSDP / 5D 并行见 [[llm/index|《大模型技术》第 02 章]])*
+- [x] [[PyTorch分布式训练基础]] — 集合通信原语（AllReduce）与 DDP 梯度桶异步同步机制 *(ZeRO / FSDP / 5D 并行见 [[llm/index|《大模型技术》第 04 章]])*
 - [x] [[ONNX中间表示与跨平台部署]] — 计算图静态导出与跨后端推理 *(计划扩充：`torch.compile` / Triton 算子融合导论)*

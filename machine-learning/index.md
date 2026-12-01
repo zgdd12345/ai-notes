@@ -1,7 +1,7 @@
 ---
 title: 《数理与统计机器学习》导读与目录
 date: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-01
 series: machine-learning
 status: growing
 draft: false
@@ -35,7 +35,7 @@ tags:
 ## 03. 树模型与集成学习
 - [[决策树（Decision Tree）]] — 信息增益、增益率、基尼指数与 CART 剪枝机制
 - [[随机森林（Random Forest）]] — Bagging 自助采样、特征随机子空间与方差缩减原理
-- [[梯度提升决策树（GBDT与XGBoost）]] — 函数空间负梯度残差拟合、XGBoost 二阶泰勒展开与正则化工程优化
+- [[梯度提升决策树（GBDT与XGBoost）]] — 函数空间负梯度残差拟合、XGBoost 二阶泰勒展开与正则化工程优化 *(表格基础模型 TabPFN 演进对照见 [[llm/index|《大模型技术》第 10 章]])*
 
 ## 04. 降维与聚类分析
 - [[PCA主成分分析]] — 内积几何投影、最大方差可分性、协方差对角化与 SVD 推导
