@@ -1,5 +1,5 @@
 ---
-title: Alba AI Notes — 从数理与深度学习到大模型与 Agent Harness
+title: Alba AI Notes — 深入浅出动手学 AI：从机器学习、深度学习到大模型与 Agent
 date: 2026-11-30
 updated: 2026-12-01
 series: overview
@@ -13,73 +13,73 @@ tags:
   - knowledge-base
 ---
 
-# AI 工程与原理知识库
+# Alba AI Notes — 深入浅出动手学现代 AI
 
-欢迎来到 **Alba AI Notes**。本知识库面向**系统化自学迭代、公开技术分享与课程教学**，对标国际主流高校公开课与现代权威教材，将 AI 核心技术栈按认知递进关系划分为**四大知识卷**，在单一 Obsidian 空间内通过双向链接构建可追溯的知识网络。
+欢迎来到 **Alba AI Notes**。本知识库追求像李沐《动手学深度学习》一样**“标题说人话、先算痛点账、从笨办法一步步推导出聪明办法”**的通透教学风格，对标顶尖公开课与 OpenAI / Anthropic / DeepSeek 一手官方工程文档，将现代 AI 技术栈按**零前置概念倒挂**的阶梯划分为**四大知识卷**。
 
 ---
 
-## 四大核心知识卷
+## 四大渐进知识卷
 
-| 顺序 | 目录 | 知识卷名 | 核心主线 | 入口 |
+| 顺序 | 目录 | 知识卷名 | 手把手递进主线 | 入口 |
 | :---: | :--- | :--- | :--- | :--- |
-| **01** | `machine-learning/` | **《数理与统计机器学习》** | 线性代数与信息论公理 → 分类评估与 SHAP 解释性 → 树模型集成（RF/GBDT/XGBoost） → 降维与聚类（PCA/K-Means） | [[machine-learning/index\|进入机器学习笔记]] |
-| **02** | `deep-learning/` | **《深度学习原理与现代架构》** | 可微计算与 MLP → 深层优化与双下降 → 几何归纳偏置（CNN / RNN & Transformer / GNN） → 自监督 / 生成 / 强化学习 → 视觉基座与 GPU 系统 | [[deep-learning/index\|进入深度学习笔记]] |
-| **03** | `llm/` | **《大模型与多模态技术》** | 语言建模与分词表征 → 现代基座改造（RoPE/MLA/MoE） → 预训练动力学与万卡 5D 并行 → SFT/PEFT 与推理强化（DPO/GRPO） → 算力集群与推理引擎 → 多模态、世界模型、决策基座与评测安全 | [[llm/index\|进入大模型技术笔记]] |
-| **04** | `agent-harness/` | **《AI Agent 与 Harness Engineering》** | 认知与工作流模式 → 上下文工程、RAG 与记忆 → 工具工程（ACI）与 MCP/A2A 协议 → Harness 运行时与自验证 → 多智能体编排 → 旗舰 Agent 与轨迹评测 | [[agent-harness/index\|进入 Agent 与 Harness 笔记]] |
+| **01** | `machine-learning/` | **《机器学习基础》** | 距离、秩与信息熵 → 没标签怎么降维聚类（PCA/K-Means） → 有标签怎么评估与建树（决策树到 XGBoost） → 怎么打开黑盒算功劳（SHAP） | [[machine-learning/index\|进入机器学习基础]] |
+| **02** | `deep-learning/` | **《动手学深度学习原理》** | 搭多层感知机跑通训练闭环 → 把深网训稳 → 看图的 CNN 与读序列的 Transformer → 视觉检测分割实战 → 自监督 / 生成扩散 / 强化学习 → GPU 与多卡加速 | [[deep-learning/index\|进入深度学习原理]] |
+| **03** | `llm/` | **《动手学大模型与多模态》** | 分词与搭最小现代 GPT（懂 KV 缓存） → 长文注意力与 MoE → 看懂算力卡与几千张卡 5D 并行 → 洗数据预训练 → 微调（LoRA）与慢思考强化（DPO/GRPO） → 压缩与 vLLM/PD 分离上线 → 多模态、世界模型、决策大模型与打开黑盒 | [[llm/index\|进入大模型与多模态]] |
+| **04** | `agent-harness/` | **《动手学 AI Agent 与工程脚手架》** | 30 行代码调起第一个工具跑通循环 → 五种工作流与规划 → 好用的工具接口、MCP 与安全沙箱 → 接知识库（RAG）与长期记忆 → 省 80% 缓存账单与按需加载 Skills → 连干几小时不崩的 Harness 脚手架 → 多 Agent 分工与拆解 Claude Code 等产品 → 评测防注入上线与强化学习训 Agent | [[agent-harness/index\|进入 Agent 与脚手架]] |
 
 ---
 
-## 跨卷核心知识依赖图谱
+## 四卷核心知识阶梯图
 
 ```mermaid
 flowchart LR
-    subgraph ML["01 · machine-learning/"]
-        M1["矩阵的秩 / 范数 / 熵与KL散度"]
-        M2["PCA / K-Means / 评估指标 & SHAP"]
-        M3["决策树 → 随机森林 → GBDT/XGBoost"]
+    subgraph ML["01 · 机器学习基础"]
+        M1["范数距离 · 矩阵的秩 · 交叉熵"]
+        M2["PCA降维 · K-Means聚类"]
+        M3["分类打分 · 决策树 → XGBoost → SHAP解释"]
     end
 
-    subgraph DL["02 · deep-learning/"]
-        D1["JVP/Autograd · MLP · 优化与双下降"]
-        D2["CNN · RNN/SSM · 标准 Transformer · GNN"]
-        D3["自监督(SSL) · 生成模型(VAE/GAN/Diff) · 强化学习(PPO)"]
-        D4["视觉密集预测(YOLO/SAM) · GPU/CUDA/DDP"]
+    subgraph DL["02 · 动手学深度学习"]
+        D1["MLP与反向传播 · 优化与归一化"]
+        D2["CNN卷积 · RNN · 标准Transformer"]
+        D3["视觉检测分割 · 自监督 · 扩散生成 · PPO强化"]
+        D4["GPU内存带宽 · 混合精度 · 多卡DDP"]
     end
 
-    subgraph LLM["03 · llm/"]
-        L1["分词/Embedding · RoPE/MLA/MoE · 5D并行预训练"]
-        L2["SFT · LoRA/Model Merging · DPO · GRPO推理强化"]
-        L3["A/H/B卡与国产算力 · KV Cache · vLLM/PD分离 · 量化"]
-        L4["多模态(VLM/Omni) · 世界模型 · 决策基座(DT/VLA/TabPFN)"]
+    subgraph LLM["03 · 动手学大模型与多模态"]
+        L1["分词 · 最小现代GPT · 注意力瘦身(MLA/FA) · MoE"]
+        L2["A/H/B与昇腾卡 · 万卡5D并行 · 洗数据预训练"]
+        L3["SFT与LoRA · DPO与GRPO慢思考 · vLLM/PD分离部署"]
+        L4["多模态看听说 · 世界模型 · 决策与具身 · SAE黑盒透视"]
     end
 
-    subgraph AG["04 · agent-harness/"]
-        A1["Workflow五大模式 · ReAct/规划循环"]
-        A2["上下文工程 · RAG/GraphRAG · 分层记忆"]
-        A3["ACI接口 · 沙箱 · MCP/A2A · Ralph Loop自验证"]
-        A4["Subagent编排 · Coding/GUI Agent · Agentic RL与评测"]
+    subgraph AG["04 · 动手学Agent与Harness"]
+        A1["30行调工具主循环 · 五种工作流 · ACI接口与沙箱/MCP"]
+        A2["知识库RAG与长期记忆 · 三厂Prompt缓存省钱账 · SKILL.md"]
+        A3["防崩Harness脚手架 · Ralph自检 · 跨窗口长任务接力"]
+        A4["多Agent分工 · 拆解Claude Code/调研/控电脑 · 评测安全与Agentic RL"]
     end
 
-    M1 -->|"低秩近似"| L2
-    M1 -->|"信息论损失 & 微分"| D1
-    M2 -->|"向量聚类与检索底座"| A2
-    D1 --> D2
-    D2 -->|"现代Decoder改造"| L1
-    D3 -->|"视觉与扩散基座"| L4
-    D3 -->|"策略优化底座"| L2
-    D4 -->|"算力与并行原语"| L3
-    L2 -->|"推理与工具调用内核"| A1
-    L3 -->|"Prefix Cache与约束解码"| A3
+    M1 -->|"损失函数与低秩直觉"| D1
+    M1 -->|"低秩矩阵分解"| L3
+    M2 -->|"向量聚类索引底座"| A2
+    M3 -.->|"表格预测对照"| L4
+    D1 --> D2 --> D3
+    D2 -->|"改造出Decoder积木"| L1
+    D3 -->|"扩散与PPO底座"| L3
+    D3 -->|"时空扩散与决策底座"| L4
+    D4 -->|"硬件带宽与通信原语"| L2
+    L3 -->|"推理、工具调用与前缀缓存"| A1
     A1 --> A2 --> A3 --> A4
 ```
 
 ---
 
-## 推荐学习切入路径
+## 推荐学习路径
 
-- **路径 A（系统通关 / 算法全栈）**：按 `01 机器学习` → `02 深度学习` → `03 大模型技术` → `04 Agent 工程` 顺序推进。
-- **路径 B（直奔大模型与智能体）**：按需查阅 [[矩阵的秩]]、[[熵与交叉熵]] 后，从 [[deep-learning/index|《深度学习》第 01–04 章]] 切入，直连 [[llm/index|《大模型技术》]] 与 [[agent-harness/index|《AI Agent 与 Harness Engineering》]]。
+- **路径 A（从零系统打通全栈）**：按 `01 机器学习基础` → `02 动手学深度学习` → `03 动手学大模型` → `04 动手学 Agent 与脚手架` 拾级而上，全程无前置概念跳步。
+- **路径 B（会写代码，直奔大模型与 Agent 实战）**：先翻一下 [[矩阵的秩]] 与 [[熵与交叉熵]]，看完 [[deep-learning/index|《深度学习》第 01、04 章]] 搞懂反向传播与标准 Transformer 后，直接进入 [[llm/index|《动手学大模型》]] 或 [[agent-harness/index|《动手学 AI Agent》第 01 章（30行代码写第一个Agent）]]。
 
 ---
 
@@ -91,10 +91,10 @@ flowchart LR
 
 ---
 
-## 知识迭代规范（Digital Garden）
+## 笔记状态说明
 
-每篇笔记通过 Frontmatter 中的 `status` 与 `draft` 标识成熟度：
+每篇笔记通过头部 `status` 与 `draft` 标识成熟度：
 
-- **`draft: true`（`status: seed`）**：阅读与实验过程中的半成品草稿，仅在本地 Obsidian 参与双链检索，构建公网站点时自动过滤隐藏。
-- **`draft: false, status: growing`**：已完成核心逻辑推导并配有图表的专题笔记，随学习持续增补。
-- **`draft: false, status: evergreen`**：体系完备、经过多轮校准或授课打磨的定稿章节。
+- **`draft: true`（`status: seed`）**：已搭好直白写作提纲并预埋大厂官方文档/经典论文引用的草稿文件，在本地 Obsidian 可直接点开填充正文，公网站点构建时自动过滤隐藏。
+- **`draft: false, status: growing`**：已完成核心推导、算清痛点账并配有图表的正式教程笔记。
+- **`draft: false, status: evergreen`**：经过多轮打磨或实际授课检验的定稿章节。

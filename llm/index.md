@@ -1,11 +1,12 @@
 ---
-title: 《大模型与多模态技术》导读与目录
+title: 《动手学大模型与多模态》导读与目录
 date: 2026-11-30
 updated: 2026-12-01
 series: llm
 status: growing
 draft: false
 aliases:
+  - 动手学大模型与多模态
   - 大模型技术笔记
   - 大模型与多模态技术
 tags:
@@ -16,94 +17,100 @@ tags:
   - moc
 ---
 
-# 《大模型与多模态技术》
+# 《动手学大模型与多模态》
 
-> [!abstract] 本卷定位
-> 对标 Stanford CS336（*Language Modeling from Scratch*）、CS224N、CMU 11-667 / 11-777、Hugging Face *The Ultra-Scale Playbook*、Raschka *LLMs & Reasoning Models from Scratch* 以及浙大 `Foundations-of-LLMs` / Datawhale `happy-llm`，按现代基座模型全生命周期与前沿决策演进系统拆解：**语言建模与表征基础 → 现代基座架构改造 → 预训练缩放定律与数据动力学 → 万卡集群 5D 并行 → 指令微调与高效适配（PEFT） → 偏好对齐与慢思考推理强化（DPO / RLVR / GRPO） → AI 算力服务器与推理引擎 → 多模态与全模态（VLM & Omni） → 视频生成与世界模型 → 决策基础模型与具身智能（DT / Diffusion Policy / VLA / TabPFN / LDM） → 科学评测、安全与机械可解释性**。
+> [!abstract] 本卷怎么学（手把手递进路线 · 零前置倒挂）
+> 第 `01` 章先搞懂**一句话怎么变成数字、搭一个最小现代 GPT 并看懂 KV 缓存** → 第 `02` 章解决**读百万字长文和扩大参数量**的架构瓶颈 → 第 `03` 章**先认清英伟达与国产服务器硬件家底，再学怎么用几千张卡并行切分模型** → 第 `04`–`06` 章按真实研发顺序走完 **“洗数据预训练 → 指令微调（LoRA） → 对齐与慢思考强化（DPO / GRPO）”** 全流程 → 第 `07` 章把训好的模型**压缩并用 vLLM / PD 分离高速部署上线** → 第 `08`–`10` 章把能力从纯文字拓展到**看图说话实时语音（多模态）、模拟物理规律（世界模型）与操控机器人/做业务决策（决策大模型）** → 最后第 `11` 章讲透**怎么靠谱评测、防胡说八道以及打开黑盒看内部电路**。
 >
-> **边界约定**：应用层的上下文工程、生产级 RAG 管线与软件智能体统一归入第四卷 [[agent-harness/index|《AI Agent 与 Harness Engineering》]]；底层自动微分、标准 Transformer、扩散与强化学习通用原语见第二卷 [[deep-learning/index|《深度学习原理与现代架构》]]。
+> **边界约定**：应用层的提示词缓存编排、知识库 RAG 管线与写代码智能体统一归入第四卷 [[agent-harness/index|《动手学 AI Agent 与工程脚手架》]]。
+
+> [!tip] 一线大模型实验室官方文档与开源仓库入口（每节草稿均已预置精准参考链接）
+> - **DeepSeek 官方体系**：[DeepSeek API 文档](https://api-docs.deepseek.com/zh-cn/) · 开源基础设施（[FlashMLA](https://github.com/deepseek-ai/FlashMLA) / [DeepEP](https://github.com/deepseek-ai/DeepEP) / [DualPipe](https://github.com/deepseek-ai/DualPipe) / [DeepGEMM](https://github.com/deepseek-ai/DeepGEMM)） · *DeepSeek-V3 / R1* 报告
+> - **OpenAI 官方体系**：[OpenAI API Guides](https://developers.openai.com/api/docs/guides/embeddings)（Embeddings / SFT / DPO / RFT / Predicted Outputs / Realtime API） · [tiktoken](https://github.com/openai/tiktoken) · *Scaling Laws / GPT-4 / Sora* 报告
+> - **Anthropic 官方体系**：[Claude Platform Docs](https://platform.claude.com/docs/en/intro) · [Transformer Circuits 可解释性专栏](https://transformer-circuits.pub/)（Induction Heads / Superposition / SAE） · *Constitutional AI*
+> - **硬件与开源课程**：[Stanford CS336](https://stanford-cs336.github.io/) · [HF Ultra-Scale Playbook](https://huggingface.co/spaces/nanotron/ultrascale-playbook) · NVIDIA [Megatron-Core](https://docs.nvidia.com/megatron-core/developer-guide/latest/index.html) / [Dynamo](https://github.com/ai-dynamo/dynamo) / [Cosmos](https://github.com/nvidia-cosmos) · 华为昇腾 [MindIE](https://www.hiascend.com/software/mindie) / [vLLM-Ascend](https://github.com/vllm-project/vllm-ascend)
 
 ---
 
-## 01. 语言建模基础、分词与表征范式
-- [x] [[大模型经典论文与演进路线图]] — 统计 N-gram → 预训练语言模型（Encoder-only / Encoder-Decoder / Decoder-only 因果掩码优势）与核心论文谱系
-- [ ] *待补齐*：自回归概率建模、困惑度（Perplexity, PPL）信息论解释与解码采样策略全景（Greedy / Beam Search / Temperature / Top-$k$ / Top-$p$ / Min-$p$ / 重复惩罚）
-- [ ] *待补齐*：分词器（Tokenizer）原理与词表工程——Byte-level BPE / WordPiece / Unigram 算法拆解、中英文压缩率权衡、数字切分与多语言词表扩充
-- [ ] *待补齐*：规模涌现、上下文学习（In-Context Learning 隐式梯度下降视角）与思维链（CoT）基座激发边界
-- [ ] *待补齐*：文本稠密表征（Embedding）与重排模型（Reranker）训练原理——双塔 InfoNCE 对比预训练 vs Cross-Encoder 精排、难负例挖掘与 Matryoshka 嵌套维度表征（支撑 [[agent-harness/index|第四卷 RAG 检索底座]]）
+## 01. 大模型入门：分词、生成与最小 GPT
+- [ ] [[语言模型是怎么工作的：从猜下一个词到困惑度（PPL）]] — 剥掉外衣看本质：为什么光靠“猜下一个词”就能学出通用智能？困惑度（PPL）到底怎么算？
+- [ ] [[分词器（Tokenizer）：文本怎么切成数字ID]] — 字节级 BPE 手算拆解、为什么大模型以前总数不对字母个数，以及词表做大做小的显存账
+- [ ] [[现代GPT积木改造：RMSNorm、SwiGLU与RoPE位置编码]] — 对比标准 Transformer 改了哪三处核心积木？（前置：[[详解Transformer架构]]、[[深入理解Normalization]]）
+- [ ] [[模型怎么一个词一个词往外蹦：预填充、KV缓存直觉与采样策略]] — 提前搞懂 Prefill 与 Decode 两阶段、基础 KV 缓存，以及 Temperature / Top-$p$ / Min-$p$ 怎么选词
+- [x] [[大模型参数量与显存占用计算|算算大模型有多大：参数量、计算量与训练/推理显存账本]] — 手把手算清 7B/70B 模型权重、梯度、优化器与激活值各占多少 GB
+- [ ] [[上下文学习与思维链：为什么给几个例子模型就会了]] — 不改一个权重参数，为什么在提示词里给几个例子或写句“一步步想”就能激发推理？
 
-## 02. 现代基座架构演进与长上下文机制
-- [ ] *待补齐*：归一化与门控前馈网络改造——Pre-Norm vs Post-Norm 梯度方差推导、RMSNorm、QK-Norm 与 SwiGLU 参数等量换算（前置：[[深入理解Normalization]]）
-- [ ] *待补齐*：旋转位置编码（RoPE）复数推导与长上下文频域外推（Position Interpolation / NTK-aware 缩放 / YaRN 温度修正；前置：[[Transformer位置编码]]）
-- [ ] *待补齐*：KV 压缩注意力架构演进——MHA → MQA → GQA 分组查询注意力 → DeepSeek **MLA（多头潜在注意力与矩阵吸收完整推导）**
-- [ ] *待补齐*：IO 感知注意力算子——FlashAttention（1/2/3）HBM-SRAM 访存账本、分块 Tiling 在线 Softmax 等价推导与 Triton Kernel 设计直觉
-- [ ] *待补齐*：线性注意力、混合状态空间基座（Mamba-2 / Gated DeltaNet 混合层配比）与多 Token 预测（MTP）机制
-- [ ] *待补齐*：稀疏混合专家模型（MoE）通用架构——Top-$K$ 门控路由、辅助损失 vs 无损动态偏置负载均衡、细粒度专家切分与共享专家隔离
-- [x] [[GLM-5.2：面向长程任务的稀疏注意力与MoE架构]] — 前沿基座综合拆解：744B MoE、DeepSeek 稀疏注意力（DSA）、IndexShare 跨层复用与 MTP
+## 02. 把模型做长做大：注意力优化与混合专家（MoE）
+- [ ] [[怎么让模型读百万字长文：RoPE外推与YaRN]] — 训的时候只见过 4K 长度，直接喂 128K 为什么会乱码？怎么靠调整旋转频率外推长文？
+- [ ] [[给KV缓存瘦身：从多头注意力、GQA到DeepSeek MLA]] — 长文推理光 KV 缓存就上百 GB 怎么办？一步步看懂 GQA 共享与 MLA 矩阵吸收巧思
+- [ ] [[为什么注意力老是爆显存：FlashAttention分块计算拆解]] — 不改数学结果、零精度损失，怎么靠片上高速缓存分块计算省下十倍显存还翻倍提速？
+- [ ] [[超越标准注意力：线性注意力、Mamba混合架构与多词预测（MTP）]] — 把全注意力跟线性层 1:3 混搭为什么又省内存又不丢细节？顺便看懂一次猜多个词（MTP）
+- [ ] [[混合专家模型（MoE）：怎么做到总参数大、每次算得少]] — 600B 的知识容量只花 37B 的计算量，怎么防止所有词都挤向同一个热门专家？
+- [x] [[GLM-5.2：面向长程任务的稀疏注意力与MoE架构|前沿架构综合实例：拆解 GLM-5.2（744B MoE、稀疏注意力与跨层复用）]]
 
-## 03. 预训练工程：缩放定律、数据管线与训练动力学
-- [x] [[大模型参数量与显存占用计算]] — 各层参数精确核算、$6ND$ 计算量推导、训练四态显存账本（参数/梯度/优化器/激活）与推理显存估算
-- [ ] *待补齐*：Scaling Laws 缩放定律演进——Kaplan vs Chinchilla 计算最优配比、面向推理部署成本最优的 Over-training 定律与高质量数据墙
-- [ ] *待补齐*：万亿 Token 预训练数据工程——Common Crawl 网页抽取清洗、MinHash-LSH 模糊去重、质量分类器分级过滤、领域配比优化与合成数据
-- [ ] *待补齐*：预训练超参动力学与数值稳定性——WSD（Warmup-Stable-Decay）调度器、$\mu$P 跨尺度超参零样本迁移、Loss Spike 成因治理与 **FP8 原生细粒度混合精度训练**
-- [ ] *待补齐*：多阶段课程与持续预训练（Mid-training & CPT）——退火阶段（Annealing）提纯、渐进长窗口扩展、代码完形填空（FIM）及垂直领域持续预训练防遗忘
+## 03. 硬件与分布式训练：怎么用几千张卡训大模型
+- [ ] [[看懂AI服务器硬件：英伟达（A-H-B卡）与国产昇腾等芯片对比]] — 算力峰值、显存带宽与 FP8/FP4 精度：英伟达 A100/H100/B200 与华为昇腾 910B/910C 等国产卡实战对标
+- [ ] [[多张卡怎么连成一台超算：NVLink、昇腾超节点与RDMA网络]] — 卡间直连超节点（NVLink / HCCS）与跨机柜网络（IB / RoCE）带宽差十倍，软件栈（CUDA vs CANN）怎么配？
+- [ ] [[先把单卡显存省到极致：激活重计算与融合交叉熵]] — 为什么词表大了光最后一层算 Loss 就能冲爆 20GB 显存？用重计算换显存怎么挑最划算？
+- [ ] [[把重复状态分摊到多卡：从DDP、DeepSpeed ZeRO到FSDP]] — 64 张卡没必要存 64 份一模一样的优化器！看懂 ZeRO Stage 1/2/3 与 FSDP 边算边取参数（前置：[[PyTorch分布式训练基础]]）
+- [ ] [[一张卡装不下一层怎么办：张量并行（TP）与序列并行（SP）]] — 先按列切再按行切：Megatron-LM 怎么巧妙省掉一半多卡同步通信？为什么 TP 绝不跨机器？
+- [ ] [[跨机接力训深网：流水线并行（PP）与DualPipe零气泡调度]] — 一人算几层为什么大半时间在干等？从 1F1B 到 DeepSeek `DualPipe` 双向对冲怎么挤干空闲气泡？
+- [ ] [[超长文本与MoE怎么切分：上下文并行（CP）与专家并行（EP）]] — 一句话长到单卡塞不下（Ring Attention）或专家分散在几十台机器上（DeepEP）怎么把通信藏进计算里？
+- [ ] [[万卡集群实战：5D并行组合方案与掉卡容错]] — 给你 2048 张卡训千亿模型，这五种并行分别开多大？每天坏两张卡怎么几分钟内无缝续训？
 
-## 04. 超大规模分布式训练与集群并行（Ultra-Scale）
-- [ ] *待补齐*：单卡训练显存极限压榨——激活值显存逐项算账、算子融合（Fused Cross-Entropy）与选择性激活重计算（Selective Activation Checkpointing）
-- [ ] *待补齐*：显存分片数据并行——DDP 冗余瓶颈（前置：[[PyTorch分布式训练基础]]）、DeepSpeed ZeRO（Stage 1/2/3）通信账本、PyTorch FSDP 通信计算重叠与 CPU Offload
-- [ ] *待补齐*：张量并行（TP）与序列并行（SP）——Megatron-LM 线性层行列切分、AllReduce 同步点分析、SP 切分归一化/Dropout 激活及机内高带宽约束
-- [ ] *待补齐*：流水线并行（PP）与气泡消除调度——GPipe 微批次、1F1B 显存封顶、Interleaved 交织调度与 **DualPipe 双向前反向零气泡重叠**
-- [ ] *待补齐*：上下文并行（CP）与专家并行（EP）——超长序列 Ring Attention / DeepSpeed-Ulysses 切分，以及 MoE 跨节点 All-to-All Dispatch/Combine 通信隐藏
-- [ ] *待补齐*：万卡集群 5D 并行组合策略——`[DP, TP, PP, CP, EP]` 硬件拓扑映射推演、慢节点（Straggler）诊断与异步 Checkpoint 容错工程
+## 04. 预训练实战：数据清洗、缩放定律与稳定训练
+- [ ] [[缩放定律（Scaling Laws）：算力固定时模型做大还是数据喂多]] — Chinchilla 最优比例是怎么算出来的？为什么现在流行把 8B 小模型往死里多喂十倍数据？
+- [ ] [[万亿词预训练数据从哪来：网页清洗、MinHash去重与质量过滤]] — 怎么从满是广告垃圾的原始网页里筛出 15 万亿词高营养语料？
+- [ ] [[怎么防止训练中途崩掉：WSD学习率调度、超参迁移与FP8训练]] — 训练半个月突然 Loss 爆炸怎么办？小模型调好的学习率怎么直接搬给千亿模型（$\mu$P）？FP8 怎么训才不掉点？
+- [ ] [[分阶段喂数据：退火提纯、长文扩窗、代码填空（FIM）与继续预训练]] — 为什么好数据要留到最后退火阶段吃？代码中间补全（FIM）和行业大模型防遗忘继续预训练怎么做？
 
-## 05. 指令微调、参数高效适配与模型融合（SFT & PEFT）
-- [x] [[大模型指令微调（Instruction Tuning）]] — 预训练目标错位修正、Chat Template 损失掩码、Packing 序列拼接防跨样本污染与高质量指令合成
-- [x] [[LoRA与参数高效微调（PEFT）全景调研]] — Adapter、Prefix-Tuning、Prompt-Tuning 到低秩适配生态复杂度横评
-- [x] [[低秩适应（LoRA）数学原理与技术演进综述]] — 内在低秩维度、入侵者维度谱分析及 LoRA+ / DoRA / PiSSA / rsLoRA / QLoRA NF4 全栈演进（数学前置：[[矩阵的秩]]、[[PCA主成分分析]]）
-- [x] [[LoRA原论文精读笔记]] — 原论文实验控制变量、秩选择消融与非对称零初始化细节
-- [ ] *待补齐*：微调稳定性、灾难性遗忘缓解（NEFTune / 数据回放）与高效微调工具链内核（LLaMA-Factory / Unsloth 算子优化）
-- [ ] *待补齐*：多模型权重融合技术（Model Merging）——线性插值、SLERP 球面插值、Task Arithmetic 任务向量、TIES-Merging 符号冲突消解与 DARE 稀疏合并
-- *本地草稿*：`LLaMA-Factory微调快速上手.md`
+## 05. 微调大模型：指令微调（SFT）与 LoRA
+- [x] [[大模型指令微调（Instruction Tuning）|指令微调（SFT）：怎么把只会往下接话的基座教成听指令的助手？]]
+- [x] [[LoRA与参数高效微调（PEFT）全景调研|省显存微调方法对比：从 Adapter、Prompt-Tuning 到 LoRA]]
+- [x] [[低秩适应（LoRA）数学原理与技术演进综述|深入理解 LoRA：只训千分之几的低秩小矩阵为什么就够了？（含 DoRA / PiSSA / QLoRA）]]（附：[[LoRA原论文精读笔记]]；前置：[[矩阵的秩]]）
+- [ ] [[微调实战避坑：防变笨遗忘、无污染打包与Unsloth加速]] — 为什么微调完经常“学会了格式却变笨了”？多条短样本拼在一起训怎么防止互相串味？
+- [ ] [[LLaMA-Factory微调快速上手]] — 零代码改配置跑通 LoRA / QLoRA 微调与合并导出实战
+- [ ] [[不花算力合体多个微调模型：权重融合（Model Merging）]] — 数学好模型 + 写代码好模型，怎么不花一分钱训练费直接把权重加权融合成全能模型？
+- [ ] [[把大模型改造成检索底座：怎么训练Embedding与Reranker]] — 学完微调顺手解锁：怎么把单向生成模型改成搜资料专用的向量表征（Embedding）与精排模型？（支撑第四卷 [[怎么搜得又快又准：向量库索引、混合检索与重排（Rerank）|RAG 检索管线]]）
 
-## 06. 偏好对齐与慢思考推理强化（Alignment & Reasoning RL）
-- [x] [[大模型的指令对齐与偏好优化概览]] — Bradley-Terry 成对偏好建模、经典 PPO-RLHF 四模型对齐链路、对齐税与 Reward Hacking（前置：[[强化学习导论（EasyRL笔记）]]）
-- [ ] *待补齐*：离线偏好优化算法谱系——直接偏好优化（DPO）隐式奖励闭式推导、离线分布偏移局限及变体演进（IPO / KTO / SimPO / ORPO）
-- [ ] *待补齐*：奖励信号工程与过程监督——结果奖励（ORM）vs 过程奖励模型（PRM）、生成式裁判（GenRM / Rubric）与可验证规则奖励（RLVR）
-- [ ] *待补齐*：推理大模型强化学习——GRPO 去 Critic 组内相对优势估计、KL 估计器修正、长度偏置治理（Dr. GRPO / DAPO 动态采样与解耦 Clip）及长思维链（Long-CoT）反思涌现
-- [ ] *待补齐*：测试时计算扩展（Test-Time Compute Scaling）与推理蒸馏——拒绝采样自举（STaR）、Best-of-$N$、树搜索（MCTS）、思考预算控制及长思维链向小模型蒸馏（R1-Distill）
+## 06. 对齐与慢思考强化：从 RLHF、DPO 到 GRPO
+- [x] [[大模型的指令对齐与偏好优化概览|为什么要做人类偏好对齐：经典四模型 RLHF 全流程与“钻空子刷分”陷阱]] *(前置：[[强化学习导论（EasyRL笔记）]])*
+- [ ] [[不用训奖励模型也能对齐：直接偏好优化（DPO）推导与改进]] — 一步步推导出 DPO 极简公式，顺便看懂为什么做数学竞赛题时离线 DPO 还是拼不过在线强化学习
+- [ ] [[怎么给模型推理打分：结果奖励、步骤奖励（PRM）与硬验证（RLVR）]] — 用神经网络打分老被模型钻空子，换成编译器和标准答案硬判分（RLVR）带来了什么质变？
+- [ ] [[教模型学会慢思考与自我检查：GRPO与DAPO算法拆解]] — 砍掉占一半显存的 Critic 网络！精读 DeepSeek-R1 是怎么靠组内比高低（GRPO）自己顿悟出反思验算的
+- [ ] [[多想一会儿效果更好：测试时计算扩展与推理蒸馏]] — 难题多给思考预算、简单题早停；以及怎么把千亿慢思考大模型的本事蒸馏给 7B 小模型
 
-## 07. AI 算力硬件、模型压缩与高性能推理引擎
-- [ ] *待补齐*：AI 算力加速卡微架构与精度谱系——**NVIDIA 数据中心 GPU（A100 / A800 / H100 / H200 / Blackwell B200）** 与 **国产算力芯片（华为昇腾 Ascend 910B/910C、海光 DCU、寒武纪 MLU、摩尔线程）** 的计算单元、BF16/FP8/FP4 算力与 HBM 带宽对标
-- [ ] *待补齐*：超节点机内互联、集群组网与异构软件栈——NVLink / NVSwitch vs 昇腾 HCCS 超节点拓扑、IB / RoCEv2 RDMA 组网及 CUDA/TensorRT vs CANN / MindIE / vLLM-Ascend 适配生态
-- [x] [[KV Cache与内存调度机制]] — Prefill 计算受限 vs Decode 访存受限 Roofline 剖析、KV Cache 量化、RadixAttention 前缀树缓存共享与淘汰策略
-- [x] [[vLLM核心原理：PagedAttention与连续批处理]] — 操作系统虚拟分页消除显存碎片、块表映射与 Continuous Batching 动态批调度
-- [ ] *待补齐*：现代分布式推理架构——Chunked Prefill 分块预填充防阻塞、Prefill-Decode（PD）分离式跨机部署、KV 传输流水线与大规模跨节点 EP 推理
-- [ ] *待补齐*：投机解码加速（Speculative Decoding / Medusa / EAGLE / MTP 自投机）与有限状态机结构化语法约束解码（FSM / XGrammar）
-- [x] [[模型压缩技术：量化、剪枝与知识蒸馏]] — 激活离群值成因、PTQ/QAT 量化（GPTQ / AWQ / SmoothQuant / GGUF / FP8）、结构化剪枝与白盒/黑盒知识蒸馏
-- [x] [[主流大模型本地与服务端部署工具对比]] — vLLM、SGLang、TensorRT-LLM、Ollama、llama.cpp 架构横评与生产压测指标（TTFT / TPOT / ITL / Goodput）
+## 07. 推理加速与部署：怎么让大模型上线又快又省
+- [x] [[模型压缩技术：量化、剪枝与知识蒸馏|先给模型瘦身：把 16 位权重压成 4/8 位为什么没傻？（AWQ / GPTQ / SmoothQuant / 蒸馏）]]
+- [x] [[KV Cache与内存调度机制|推理为什么卡在显存搬运上：KV 缓存量化与前缀树共享（RadixAttention）]]
+- [x] [[vLLM核心原理：PagedAttention与连续批处理|vLLM 为什么吞吐翻几倍：像操作系统分页一样管显存（PagedAttention）与动态插队批处理]]
+- [ ] [[大规模线上推理架构：分块预填充、PD分离与多机专家并行]] — 为什么一条长提示词进来会把所有正在聊天的用户卡住？看懂预填充与解码分家（PD 分离）及百卡专家并行
+- [ ] [[让吐字速度翻倍：投机解码（先猜后验）与JSON格式约束解码]] — 让小头先猜 5 个词、大模型一次验完为什么数学上 100% 不掉精度？怎么零延迟锁死合法 JSON 输出？
+- [x] [[主流大模型本地与服务端部署工具对比|上线选哪个引擎：vLLM、SGLang、TensorRT-LLM 与 llama.cpp 横评及压测指标]]
 
-## 08. 多模态与原生全模态大模型（VLM & Omni）
-- [x] [[CLIP跨模态对比学习精读]] — 图文双塔对比预训练、温度系数动力学、零样本迁移与后续演进 *(计划扩充：SigLIP Sigmoid 损失解耦与 BLIP-2 / Flamingo 桥接)*
-- [ ] *待补齐*：现代视觉语言大模型（VLM）骨干设计——ViT 视觉编码 + 连接器（MLP / Pixel Shuffle 压缩）、原生动态高分辨率切块（AnyRes / NaViT）与多模态三维旋转位置编码（M-RoPE）
-- [ ] *待补齐*：多模态后训练、长视频时空压缩（Video-LLM）与视觉幻觉对齐（OCR/GUI 细粒度感知增强与 MM-DPO/RLVR）
-- [ ] *待补齐*：语音大模型与端到端全模态（Omni）架构——离散神经音频编解码器（RVQ）、级联管线 vs 原生语音语言模型及流式全双工视听交互
-- [ ] *待补齐*：原生多模态统一理解与生成——离散视觉 Token 自回归路线（VQGAN / Chameleon）vs 自回归文本 + 连续扩散图像混合架构（Transfusion / Show-o）
+## 08. 多模态大模型：看图、看视频与实时语音
+- [x] [[CLIP跨模态对比学习精读|图片和文字是怎么坐到同一个向量空间里的：CLIP 对比预训练精读]]
+- [ ] [[视觉语言大模型（VLM）怎么搭：看清高清大图与多维位置编码]] — 怎么给语言大脑接上眼睛？高清长截图怎么切才不糊也不爆显存（动态分辨率与 M-RoPE）？
+- [ ] [[怎么看懂一小时长视频与减少看图瞎编幻觉]] — 视频帧间海量重复信息怎么压？怎么治好模型“不看图片全靠文字常识瞎蒙”的毛病？
+- [ ] [[端到端语音与全模态模型（Omni）：怎么实现零延迟边听边说]] — 扔掉缓慢的“语音转字→思考→字转语音”老三样，怎么直接听出语气情绪并随时被打断？
+- [ ] [[一个模型既能看图聊天又能画画：统一理解与生成架构]] — 图像该切成离散词跟着文字一起预测，还是在同一个模型里把自回归和扩散拼起来（Transfusion）？
 
-## 09. 视频生成与世界模型（Video Generation & World Models）
-- [ ] *待补齐*：视频生成基座架构（3D VAE 与 DiT）——因果时空压缩分词、Diffusion Transformer（DiT / MMDiT）架构演进与长视频时序一致性机制（Sora / Veo / Wan / HunyuanVideo 范式）
-- [ ] *待补齐*：世界模型核心范式对决：像素生成派 vs 抽象潜空间派——状态转移与反事实因果建模 $P(s_{t+1} \mid s_{\le t}, a_t)$、视频物理仿真底座（NVIDIA Cosmos）vs 联合嵌入预测架构（LeCun V-JEPA 2）vs 潜空间想象（DreamerV3/V4）的算力账本与物理保真度边界
-- [ ] *待补齐*：可交互世界模型与三维空间智能——无动作标注潜在动作建模（Latent Action Model）、实时可交互环境生成（Google Genie 2 / Genie 3）与 3D 空间几何表征（3DGS / 空间智能基座）
-- [ ] *待补齐*：世界模型长程推演瓶颈与物理评测体系——自回归长时漂移（误差累积）、物理守恒幻觉治理、合成数据飞轮（Sim-to-Real）与基准评测（VBench / WorldArena）
+## 09. 视频生成与世界模型
+- [ ] [[AI视频是怎么生成的：3D时空压缩与扩散Transformer（DiT）]] — 从画一张图到拍一段 10 秒连贯视频：Sora 与 Wan 背后的 3D 压缩与时空 DiT 拆解
+- [ ] [[什么是世界模型：生成逼真画面（Cosmos）还是预测抽象特征（JEPA）]] — 让 AI 理解物理世界，到底该像素级画出每一片晃动的树叶，还是像 LeCun 说的只预测高层特征？
+- [ ] [[能走进去交互的世界模型：Google Genie与三维空间记忆]] — 网上视频都没有按键记录，Genie 是怎么自学出动作控制、还能记住你转身前背后的杯子在哪的？
+- [ ] [[视频好看就代表懂物理吗：长时推演漂移、物理穿模与评测]] — 为什么很多大片级 AI 视频一做闭环控制就穿模？世界模型的软肋与合成数据飞轮
 
-## 10. 决策基础模型与具身智能（Decision & Embodied Foundation Models）
-- [ ] *待补齐*：序列决策建模——离线强化学习困境、**Decision Transformer（DT）** 轨迹条件自回归生成 `(Return-to-Go, State, Action)`、长视野信用分配与大模型数值轨迹对齐（DecisionLLM；前置：[[强化学习导论（EasyRL笔记）]]）
-- [ ] *待补齐*：生成式连续控制策略——多模态动作分布均值坍缩机理、**Diffusion Policy / DiT-Policy** 动作块（Action Chunking）去噪、流匹配（Flow Matching）高频控制与扩散策略强化微调（DPPO）
-- [ ] *待补齐*：视觉-语言-动作大模型（VLA）与世界-动作模型（WAM）——从离散动作 Token（RT-2 / OpenVLA）到流匹配具身基座（$\pi_0$），以及在世界模型脑内沙盒中进行闭环策略优化（WMPO）
-- [ ] *待补齐*：结构化、时序与生成式推荐决策基座——表格基础模型 **TabPFN v2**（合成结构化因果先验与表格上下文学习，对照 [[梯度提升决策树（GBDT与XGBoost）]]）、零样本时序预测基座（TimesFM / Chronos）与万亿参数生成式序列推荐（Meta HSTU）
-- [ ] *待补齐*：单步校准判别决策模型（Large Decision Models, LDMs）——慢思考文本生成（System 2）vs 单次前向类型化决策（System 1）的延迟/成本账本、概率校准强化训练（RLCD）与生产路由/风控门控实践
+## 10. 决策大模型与具身智能
+- [ ] [[把强化学习当成语言序列来预测：Decision Transformer]] — 不算复杂的贝尔曼方程了，直接输入“我想拿 100 分”让 GPT 吐出对应动作行不行？有什么坑？
+- [ ] [[机器人动作怎么生成才不抖不撞墙：扩散策略（Diffusion Policy）]] — 绕障碍物走左边也行、走右边也行，普通回归一取平均直接撞柱子上！看扩散策略怎么丝滑破局
+- [ ] [[让大模型操控机器人：视觉-语言-动作大模型（VLA）与脑内预演]] — 从 RT-2、$\pi_0$ 到世界-动作模型：怎么把语言大脑和高频控制小脑拼在一起进厂干活？
+- [ ] [[表格风控与搜广推也有基座大模型：TabPFN、时序预测与生成式推荐]] — 不用调参直接把整张 Excel 表塞进上下文一步出预测（TabPFN v2），深度学习终于在表格上反超树模型了吗？
+- [ ] [[什么时候别用生成大模型：毫秒级判别决策模型与概率校准]] — 高频风控和路由门控要是等模型吐几百字早黄花菜凉了！看懂单步判别决策与为什么对齐后的模型总是“盲目自信”
 
-## 11. 大模型科学评测、安全治理与机械可解释性
-- [ ] *待补齐*：科学评测方法论与污染检测——核心基准体系（MMLU-Pro / LiveCodeBench / AIME）、LLM-as-a-Judge 偏见校准（位置/长度/自我偏好）、Arena Elo 统计原理与测试集污染检测
-- [ ] *待补齐*：大模型幻觉机理、越狱攻防（Jailbreak 对抗后缀/多轮诱导）与安全对齐护栏（Constitutional AI / 输入输出分类护栏）
-- [ ] *待补齐*：定位知识编辑与机器遗忘——MLP 键值记忆假说、ROME / MEMIT 局部权重闭式编辑与隐私合规机器遗忘（Machine Unlearning）
-- [ ] *待补齐*：机械可解释性（Mechanistic Interpretability）——残差流读写视角、归纳头（Induction Heads）复制电路、叠加假说（Superposition）、稀疏自编码器（SAE）单义特征提取与激活引导（Activation Steering）
+## 11. 评测、安全与打开大模型黑盒
+- [ ] [[怎么靠谱地测大模型：主流榜单、AI裁判偏见与题库泄露检测]] — 刷榜分数为什么水分大？AI 当裁判总偏爱长废话怎么治？怎么查出模型偷偷背过考题？
+- [ ] [[大模型为什么爱一本正经胡说八道：幻觉成因、越狱攻防与安全护栏]] — 原来爱瞎编是被考试扣分规则逼出来的！顺便拆解花式越狱套路与两道安全护栏
+- [ ] [[能像改代码一样改掉模型里的一条错误记忆吗：知识编辑与遗忘]] — 找到模型存知识的神经元直接做微创手术改掉（ROME / MEMIT），为什么改多了会有后遗症？
+- [ ] [[打开大模型黑盒看电路：归纳头与稀疏自编码器（SAE）]] — 跟着 Anthropic 拆开模型内部：一个神经元身兼多职是怎么回事？怎么揪出代表“金门大桥”的那根开关？
+- [x] [[大模型经典论文与演进路线图|附录查阅：大模型各方向经典论文全景索引]]

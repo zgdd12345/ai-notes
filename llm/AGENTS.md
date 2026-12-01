@@ -1,21 +1,23 @@
-# AGENTS.md — 《大模型与多模态技术》分卷写作规范
+# AGENTS.md — 《动手学大模型与多模态》分卷写作规范
 
-> 本文件继承仓库根目录 [../AGENTS.md](../AGENTS.md) 的全局通用规范，定义 `llm/` 分卷（`01`–`11` 章）专属的工程量化视角与边界准则。
-
----
-
-## 1. 跨卷切分红线
-
-- **模型层 vs 应用层解耦**：本卷严格聚焦**基础大模型、多模态模型、世界模型与决策/具身基础模型（DT/Diffusion Policy/VLA/TabPFN/LDM）的本体架构、预训练动力学与万卡集群 5D 并行、微调对齐（SFT/PEFT/DPO/GRPO）、AI 算力硬件与高性能推理引擎（KV Cache/vLLM/PD 分离/量化）及科学评测与机械可解释性**。
-- **应用态外置**：凡涉及上下文工程（Context Engineering）、RAG 检索增强、长期记忆、MCP 工具调用协议与 Coding Agent 代码仓库索引的内容，一律归入 `../agent-harness/` 并通过双链引用。
+> 本文件继承仓库根目录 [../AGENTS.md](../AGENTS.md) 的全局通用规范与**“李沐式深入浅出四条军规”**，定义 `llm/` 分卷（`01`–`11` 章）专属的递进路线与量化写作要求。
 
 ---
 
-## 2. 本卷专属写作要求（算力显存账本 + Roofline 硬件视角）
+## 1. 循序渐进主线与跨卷切分
 
-1. **万物皆可算“显存与带宽账本”（Back-of-the-Envelope Math）**：
-   - 讲解任何大模型架构改造（如 GQA/MLA、MoE）、分布式策略（ZeRO/TP/PP）或推理优化（KV Cache、量化、投机解码）时，**禁止只定性喊口号“省显存、提速度”**，必须给出具体的**量化算账示例**（例如：以 7B 或 70B 模型、BF16 精度、指定上下文长度为例，对比优化前后的字节数或通信量变化）。
-2. **明确区分 Compute-Bound（计算受限）与 Memory-Bound（访存受限）**：
-   - 涉及训练算子（如 FlashAttention）、推理双阶段（Prefill vs Decode）及服务器硬件（NVIDIA A100/H100/B200 vs 昇腾 910B/910C 等国产算力）时，必须结合 **HBM 显存带宽、SRAM 容量、机内互联（NVLink/HCCS）与算术强度（Roofline 模型）** 解释性能瓶颈所在。
-3. **演进脉络清晰对标**：
-   - 后训练与对齐章节需讲清技术代际因果链（例如：为什么 PPO-RLHF 显存重且不稳定 $\rightarrow$ DPO 离线闭式简化及其分布偏移局限 $\rightarrow$ 数学/代码推理为何重回在线强化学习 RLVR + GRPO 去 Critic 方案）。
+- **零倒挂授课路线**：
+  1. **先跑通最小闭环（`01`）**：从猜下一个词、分词器讲到搭一个最小现代 GPT，**在第 `01` 章就提前用直白例子把 Prefill/Decode 两阶段与基础 KV 缓存讲清楚**，为第 `02` 章扫清一切前置障碍；
+  2. **再破长文与大模型瓶颈（`02`）**：有了基础 GPT，再看怎么读百万字（RoPE 外推）、怎么给 KV 缓存瘦身（GQA/MLA）、怎么防注意力爆显存（FlashAttention）以及怎么用 MoE 扩参数；
+  3. **先摸清硬件家底，再学多卡并行与预训练（`03` $\rightarrow$ `04`）**：先看懂英伟达与国产昇腾等算力卡的显存带宽和卡间互联，再推导几千张卡怎么切分模型（ZeRO/TP/PP/EP），随后开展数据清洗、Scaling Laws 与稳定预训练；
+  4. **后训练两步走与推理上线（`05` $\rightarrow$ `06` $\rightarrow$ `07`）**：先指令微调（SFT/LoRA/改造训练检索模型），再做偏好对齐与慢思考强化（RLHF $\rightarrow$ DPO $\rightarrow$ GRPO），最后压缩量化并用 vLLM/PD 分离高速部署上线；
+  5. **迈向全模态、物理世界与决策（`08` $\rightarrow$ `09` $\rightarrow$ `10` $\rightarrow$ `11`）**：多模态看听说 $\rightarrow$ 视频生成与世界模型 $\rightarrow$ 决策大模型与具身操控 $\rightarrow$ 靠谱评测、安全与打开黑盒。
+- **与第四卷解耦**：模型本体、训练与推理引擎归本卷；应用层的提示缓存编排、生产级 RAG 管线、MCP 工具与 Coding Agent 统一归入 `../agent-harness/`。
+
+---
+
+## 2. 本卷专属写作要求（动手算显存带宽实账 + 一手官方报告锚定）
+
+1. **万物皆要先算一笔“显存与搬运带宽账”**：讲任何架构改造（GQA/MLA/MoE）、并行策略（ZeRO/TP/PP）或推理加速（量化/投机解码）时，**必须拿一个具体模型（如 7B 或 70B、BF16 精度）手算优化前后的显存 GB 数或读写字节数**，让读者一眼看懂省在了哪。
+2. **分清“卡在算得慢”还是“卡在搬得慢”**：涉及训练算子、Prefill vs Decode 及英伟达 vs 国产算力卡对比时，用直白的“厨师切菜速度（算力）vs 传菜员跑腿速度（显存带宽）”讲透 Roofline 瓶颈。
+3. **锚定一线实验室一手报告与开源代码**：优先拆解 DeepSeek（V3/R1 报告及 FlashMLA/DeepEP/DualPipe 仓库与官方 API 文档）、OpenAI、Anthropic（Transformer Circuits SAE 专栏）、Qwen/Llama 报告以及 NVIDIA / 华为昇腾（CANN/MindIE/vLLM-Ascend）官方文档。

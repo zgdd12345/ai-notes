@@ -40,7 +40,7 @@ footer: "Alba AI Notes"
 </div>
 <div>
 
-![width:520px](../../deep-learning/04-序列、注意力与图网络原语/assets/example.png)
+![width:520px](../../deep-learning/04-循环神经网络与Transformer/assets/example.png)
 
 </div>
 </div>

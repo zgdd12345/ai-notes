@@ -12,11 +12,11 @@
 
 ```text
 ai-notes/
-├── index.md                # 知识库总首页与跨卷依赖图谱
-├── machine-learning/       # 第一卷：《数理与统计机器学习》（存量数理、评估、树模型与降维聚类）
-├── deep-learning/          # 第二卷：《深度学习原理与现代架构》（01–09 章）
-├── llm/                    # 第三卷：《大模型与多模态技术》（01–11 章）
-├── agent-harness/          # 第四卷：《AI Agent 与 Harness Engineering》（01–07 章）
+├── index.md                # 知识库总首页与跨卷阶梯图谱
+├── machine-learning/       # 第一卷：《机器学习基础》（01–04 章）
+├── deep-learning/          # 第二卷：《动手学深度学习原理》（01–09 章）
+├── llm/                    # 第三卷：《动手学大模型与多模态》（01–11 章）
+├── agent-harness/          # 第四卷：《动手学 AI Agent 与工程脚手架》（01–10 章）
 ├── slides/                 # 授课课件（Marp 源码 + alba-tech 自定义主题）
 ├── templates/              # Obsidian 知识笔记 / 论文精读 / 课件模板
 └── scripts/                # 章节增删管理、内容同步、网页与课件构建脚本

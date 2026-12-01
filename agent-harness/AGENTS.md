@@ -1,23 +1,24 @@
-# AGENTS.md — 《AI Agent 与 Harness Engineering》分卷写作规范
+# AGENTS.md — 《动手学 AI Agent 与工程脚手架（Harness）》分卷写作规范
 
-> 本文件继承仓库根目录 [../AGENTS.md](../AGENTS.md) 的全局通用规范，定义 `agent-harness/` 分卷（`01`–`07` 章）专属的系统架构视角与写作要求。
-
----
-
-## 1. 核心思想主轴
-
-本卷所有章节均围绕核心工程等式展开：
-$$\text{Agentic System} = \text{Model（概率推理内核）} + \text{Harness（确定性运行时与控制护栏）}$$
-
-- 写作时始终帮助读者建立工程判断力：**什么问题应该靠升级模型/后训练解决？什么问题应该靠确定性工作流（Workflow）解决？什么问题必须靠 Harness 层（上下文裁剪、ACI 防错接口、沙箱隔离、Linter/测试反馈闭环）在结构上兜底？**
+> 本文件继承仓库根目录 [../AGENTS.md](../AGENTS.md) 的全局通用规范与**“李沐式深入浅出四条军规”**，定义 `agent-harness/` 分卷（`01`–`10` 章）专属的阶梯教学顺序与工程写作要求。
 
 ---
 
-## 2. 本卷专属写作要求（控制流图解 + 生产可靠性）
+## 1. 循序渐进阶梯主线（`Agent = Model + Harness`）
 
-1. **交互时序与状态流转可视化**：
-   - 讲解规划循环（ReAct/Reflexion）、协议通信（MCP/A2A）、多智能体编排（Subagent/Handoffs）或自验证闭环（Ralph Loop）时，**必须配 Mermaid `sequenceDiagram`（时序图）或 `flowchart`（状态流转图）**，标清 User、Host/Harness、LLM、Sandbox/Tool 之间每一步的输入输出载荷。
-2. **显式剖析上下文窗口影响与成本三难权衡（质量 · 延迟 · Token 成本）**：
-   - 介绍任何 Agent 机制时，必须分析它对**上下文窗口信噪比**与 **Prefix Cache 命中率**（可双链关联 `[[KV Cache与内存调度机制]]`）的影响，指出潜在故障模式（如死循环、工具输出撑爆窗口、旧状态污染、间接提示注入）及熔断/兜底设计。
-3. **去框架黑盒化（Primitives Over Framework Magic）**：
-   - 讲解原理时优先拆解**底层通用原语**（如 JSON Schema 消息结构、状态机节点与条件边、文件 diff/行号切片 ACI 设计），避免写成某个快速过时的第三方 SDK API 调用说明书。
+本卷严禁空谈概念架构，严格按**“从 30 行单工具循环手把手搭积木到工业级自治系统”**的顺序递进：
+1. **`01` 先让模型调起第一个工具**：结构化 JSON 输出 $\rightarrow$ Function Calling $\rightarrow$ 30 行 `while` 循环跑通 ReAct $\rightarrow$ 对比 OpenAI / Claude / DeepSeek 三家多轮工具 API 的拼接规矩；
+2. **`02` 先学会克制与规划**：五种简单稳定的工作流（Workflows）模式、什么时候不该上自主 Agent、复杂任务怎么提前列计划；
+3. **`03` 把工具改好用并关进安全笼子**：专门面向大模型设计防错工具接口（ACI）、MCP 标准协议、写 Python 批量调工具（CodeAct）与安全沙箱/Git Worktree 隔离；
+4. **`04` 接上知识库与跨会话记忆**：文档切块（Contextual Retrieval）、混合检索重排、Agentic RAG 自主查资料、RAG 排错与长期记忆；
+5. **`05` 管好膨胀的上下文窗口**：解决长文变笨、算清三家大厂 Prompt 缓存怎么省 80% 账单、`SKILL.md` 按需加载百种规范与历史折叠压缩；
+6. **`06` 搭起几小时不崩的工程脚手架（Harness）**：`AGENTS.md` 立规矩 + 测试自动兜底、断点续跑与半途插话（Steer）、Ralph Loop 自检闭环、跨窗口交接棒与危险操作审批；
+7. **`07`–`10` 横向扩展、实战拆解、上线守门与强化内化**：子代理多 Agent 分工与框架选型 $\rightarrow$ 拆解写代码/做调研/控电脑真实产品 $\rightarrow$ 上线前评测（`pass^k`）、查日志与防提示注入 $\rightarrow$ 最后拿前面的沙箱和评分器通过强化学习（Agentic RL）直接训练模型。
+
+---
+
+## 2. 本卷专属写作要求（画清交互时序 + 算清窗口缓存账 + 锚定大厂官方文档）
+
+1. **必须画清“谁在什么时候发了什么”**：讲工具循环、MCP 协议、多代理交接或自动修 Bug 闭环时，主动配清晰的 **Mermaid 时序图（`sequenceDiagram`）或状态流程图（`flowchart`）**，标明用户、脚手架代码（Harness）、大模型与沙箱工具之间的真实消息往返。
+2. **随时算清对窗口噪音与缓存账单的影响**：介绍任何新机制时，直白交代它会不会把上下文塞满垃圾、会不会破坏静态前缀导致 Prompt 缓存失效多花冤枉钱，以及跑进死循环怎么熔断兜底。
+3. **扒掉第三方框架魔法，优先拆解大厂一手官方文档**：先用二十行原生 Python 把底层逻辑写明白，并优先对照引用 **OpenAI、Anthropic、DeepSeek 官方开发文档与工程复盘博客**中的真实参数与设计取舍。
